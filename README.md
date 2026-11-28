@@ -32,3 +32,18 @@ npm run dev
 npm run build
 ```
 The self-contained static bundle is emitted to `dist/` (configured with `base: './'`).
+
+## Deploy with Docker (Ubuntu Server)
+```bash
+git clone https://github.com/emonnemo/udontd-emon.git
+cd udontd-emon
+docker compose up -d --build
+```
+The game will be served via Nginx on port `8080` by default (`http://<your-server-ip>:8080`). To use a different port (e.g. `3000`):
+```bash
+PORT=3000 docker compose up -d --build
+```
+To update later:
+```bash
+git pull && docker compose up -d --build
+```

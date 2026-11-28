@@ -1,0 +1,9 @@
+services:
+  udon-tail-defense:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: udontd-emon
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped
